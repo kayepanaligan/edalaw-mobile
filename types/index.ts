@@ -53,3 +53,20 @@ export interface OTPData {
   otp: string;
   expiresAt: string;
 }
+
+export type EBurolStatus = 'pending' | 'approved' | 'rejected' | 'scheduled' | 'completed';
+
+export interface EBurolRequest {
+  id: string;
+  userId: string;
+  deceasedName: string;
+  relationship: string;
+  preferredDate: string;
+  preferredTime: string;
+  notes?: string;
+  status: EBurolStatus;
+  sessionLink?: string;
+  scheduledDate?: string;
+  scheduledTime?: string;
+  createdAt: string;
+}

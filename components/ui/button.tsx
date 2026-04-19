@@ -14,11 +14,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: cn(
-          'bg-primary shadow-sm shadow-black/5 active:bg-primary/90',
+          'bg-primary shadow-sm shadow-black/5 active:opacity-80',
           Platform.select({ web: 'hover:bg-primary/90' })
         ),
         destructive: cn(
-          'bg-destructive shadow-sm shadow-black/5 active:bg-destructive/90 dark:bg-destructive/60',
+          'bg-destructive shadow-sm shadow-black/5 active:opacity-80 dark:bg-destructive/60',
           Platform.select({
             web: 'hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40',
           })
@@ -93,12 +93,31 @@ type ButtonProps = React.ComponentProps<typeof Pressable> &
   VariantProps<typeof buttonVariants>;
 
 function Button({ className, variant, size, ...props }: ButtonProps) {
+  // On native, CSS custom properties (hsl(var(--primary))) may not resolve reliably.
+  // Provide explicit fallback background colors to guarantee button visibility.
+  const resolvedVariant = variant ?? 'default';
+  const nativeBg =
+    Platform.OS !== 'web'
+      ? resolvedVariant === 'default'
+        ? '#F97316'
+        : resolvedVariant === 'destructive'
+        ? '#EF4444'
+        : undefined
+      : undefined;
+
+  const mergedStyle = nativeBg
+    ? typeof props.style === 'function'
+      ? (state: any) => [{ backgroundColor: nativeBg }, (props.style as (s: any) => any)(state)]
+      : [{ backgroundColor: nativeBg }, props.style]
+    : props.style;
+
   return (
     <TextClassContext.Provider value={buttonTextVariants({ variant, size })}>
       <Pressable
         className={cn(props.disabled && 'opacity-50', buttonVariants({ variant, size }), className)}
         role="button"
         {...props}
+        style={mergedStyle}
       />
     </TextClassContext.Provider>
   );

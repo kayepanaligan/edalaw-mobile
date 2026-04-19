@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, Alert, Image, Pressable } from 'react-native';
+import { View, Text, ScrollView, Alert, Image, Pressable, KeyboardAvoidingView, Platform } from 'react-native';
 import { FormField } from '@/components/forms/FormField';
+import { Button } from '@/components/ui/button';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useForm, Controller } from 'react-hook-form';
@@ -9,6 +10,7 @@ import { z } from 'zod';
 import { ArrowLeft, Camera, Upload, CheckCircle } from 'lucide-react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useCameraPermissions } from 'expo-camera';
+import { SuccessModal } from '@/components/SuccessModal';
 
 const personalInfoSchema = z.object({
   firstName: z.string().min(1, 'First name is required'),
@@ -25,6 +27,7 @@ export default function ProfileSetupScreen() {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const [personalInfo, setPersonalInfo] = useState<PersonalInfoData>({
     firstName: '',
@@ -59,6 +62,8 @@ export default function ProfileSetupScreen() {
   };
 
   const handlePickImage = async (fromCamera: boolean) => {
+    // Step 2 = ID photo (landscape 4:3), Step 3 = selfie (square 1:1)
+    const aspect: [number, number] = currentStep === 2 ? [4, 3] : [1, 1];
     try {
       let result;
       if (fromCamera) {
@@ -70,14 +75,14 @@ export default function ProfileSetupScreen() {
         result = await ImagePicker.launchCameraAsync({
           mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: true,
-          aspect: [4, 3],
+          aspect,
           quality: 0.8,
         });
       } else {
         result = await ImagePicker.launchImageLibraryAsync({
           mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: true,
-          aspect: [4, 3],
+          aspect,
           quality: 0.8,
         });
       }
@@ -95,6 +100,11 @@ export default function ProfileSetupScreen() {
       Alert.alert('Required', 'Please take a selfie');
       return;
     }
+    setShowSuccess(true);
+  };
+
+  const handleProceedToConsent = () => {
+    setShowSuccess(false);
     router.push({
       pathname: '/(onboarding)/privacy-consent',
       params: {
@@ -246,129 +256,148 @@ export default function ProfileSetupScreen() {
   );
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#fff7ed' }}>
-      {/* Orange top bar */}
-      <View
-        style={{
-          backgroundColor: '#F97316',
-          paddingTop: 8,
-          paddingBottom: 24,
-          paddingHorizontal: 20,
-          borderBottomLeftRadius: 32,
-          borderBottomRightRadius: 32,
-        }}
-      >
-        <Pressable
-          onPress={() => {
-            if (currentStep > 1) setCurrentStep(currentStep - 1);
-            else router.back();
-          }}
-          style={{
-            width: 38,
-            height: 38,
-            borderRadius: 14,
-            backgroundColor: 'rgba(255,255,255,0.25)',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: 16,
-          }}
-        >
-          <ArrowLeft size={20} color="#fff" />
-        </Pressable>
-
-        <Text style={{ fontSize: 22, fontWeight: '800', color: '#fff', marginBottom: 14 }}>
-          {currentStep === 1 ? 'Personal Info' : currentStep === 2 ? 'Upload ID' : 'Take Selfie'}
-        </Text>
-
-        {/* Step Indicator */}
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          {[1, 2, 3].map((step, i) => (
-            <React.Fragment key={step}>
-              <View
-                style={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: 16,
-                  backgroundColor: step <= currentStep ? '#fff' : 'rgba(255,255,255,0.3)',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                {step < currentStep ? (
-                  <CheckCircle size={18} color="#F97316" />
-                ) : (
-                  <Text
-                    style={{
-                      fontSize: 13,
-                      fontWeight: '800',
-                      color: step === currentStep ? '#F97316' : 'rgba(255,255,255,0.7)',
-                    }}
-                  >
-                    {step}
-                  </Text>
-                )}
-              </View>
-              {i < 2 && (
-                <View
-                  style={{
-                    flex: 1,
-                    height: 3,
-                    backgroundColor:
-                      step < currentStep ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.3)',
-                    marginHorizontal: 4,
-                    borderRadius: 2,
-                  }}
-                />
-              )}
-            </React.Fragment>
-          ))}
-        </View>
-      </View>
-
-      <ScrollView
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }} edges={['top', 'left', 'right']}>
+      <KeyboardAvoidingView
         style={{ flex: 1 }}
-        contentContainerStyle={{ padding: 24 }}
-        keyboardShouldPersistTaps="handled"
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        {/* Step Content in white card */}
+        {/* Hero Section */}
         <View
           style={{
-            backgroundColor: '#fff',
-            borderRadius: 24,
-            padding: 20,
-            shadowColor: '#F97316',
-            shadowOpacity: 0.08,
-            shadowRadius: 12,
-            elevation: 3,
-            marginBottom: 20,
+            backgroundColor: '#F97316',
+            paddingTop: 16,
+            paddingBottom: 24,
+            paddingHorizontal: 20,
           }}
         >
-          {currentStep === 1 && renderPersonalInfo()}
-          {currentStep === 2 && renderIDUpload()}
-          {currentStep === 3 && renderSelfieCapture()}
+          <Pressable
+            onPress={() => {
+              if (currentStep > 1) setCurrentStep(currentStep - 1);
+              else router.back();
+            }}
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 14,
+              backgroundColor: 'rgba(255,255,255,0.25)',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: 16,
+            }}
+          >
+            <ArrowLeft size={20} color="#fff" />
+          </Pressable>
+
+          <Text style={{ fontSize: 28, fontWeight: '800', color: '#fff', marginBottom: 14 }}>
+            {currentStep === 1 ? 'Personal Info' : currentStep === 2 ? 'Upload ID' : 'Take Selfie'}
+          </Text>
+
+          {/* Step Indicator */}
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            {[1, 2, 3].map((step, i) => (
+              <React.Fragment key={step}>
+                <View
+                  style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 16,
+                    backgroundColor: step <= currentStep ? '#fff' : 'rgba(255,255,255,0.3)',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {step < currentStep ? (
+                    <CheckCircle size={18} color="#F97316" />
+                  ) : (
+                    <Text
+                      style={{
+                        fontSize: 13,
+                        fontWeight: '800',
+                        color: step === currentStep ? '#F97316' : 'rgba(255,255,255,0.7)',
+                      }}
+                    >
+                      {step}
+                    </Text>
+                  )}
+                </View>
+                {i < 2 && (
+                  <View
+                    style={{
+                      flex: 1,
+                      height: 3,
+                      backgroundColor:
+                        step < currentStep ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.3)',
+                      marginHorizontal: 4,
+                      borderRadius: 2,
+                    }}
+                  />
+                )}
+              </React.Fragment>
+            ))}
+          </View>
         </View>
 
-        {/* Navigation Button */}
-        <Pressable
-          onPress={currentStep < 3 ? handleNextStep : handleContinue}
-          disabled={currentStep === 3 && !selfieImage}
-          style={({ pressed }) => ({
-            backgroundColor:
-              currentStep === 3 && !selfieImage ? '#fdba74' : pressed ? '#ea580c' : '#F97316',
-            borderRadius: 20,
-            paddingVertical: 16,
-            alignItems: 'center',
-            shadowColor: '#F97316',
-            shadowOpacity: 0.35,
-            shadowRadius: 12,
-            elevation: 5,
-          })}
+        {/* Form Content */}
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ padding: 24, paddingBottom: 100 }}
+          keyboardShouldPersistTaps="handled"
         >
-          <Text style={{ color: '#fff', fontSize: 16, fontWeight: '800' }}>
-            {currentStep < 3 ? 'Continue' : 'Continue to Consent'}
-          </Text>
-        </Pressable>
-      </ScrollView>
+          {/* Step Content */}
+          <View
+            style={{
+              backgroundColor: '#fff',
+              borderRadius: 24,
+              padding: 20,
+              shadowColor: '#F97316',
+              shadowOpacity: 0.08,
+              shadowRadius: 12,
+              elevation: 3,
+              marginBottom: 20,
+            }}
+          >
+            {currentStep === 1 && renderPersonalInfo()}
+            {currentStep === 2 && renderIDUpload()}
+            {currentStep === 3 && renderSelfieCapture()}
+          </View>
+        </ScrollView>
+
+        {/* Fixed Bottom Button */}
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            paddingHorizontal: 24,
+            paddingBottom: 24,
+            paddingTop: 16,
+            backgroundColor: '#fff',
+            borderTopWidth: 1,
+            borderTopColor: '#e7d5c8',
+          }}
+        >
+          <Button
+            size="lg"
+            onPress={currentStep < 3 ? handleNextStep : handleContinue}
+            disabled={currentStep === 3 && !selfieImage}
+            className="rounded-2xl"
+          >
+            <Text style={{ color: '#fff', fontSize: 16, fontWeight: '700' }}>
+              {currentStep < 3 ? 'Continue' : 'Continue to Consent'}
+            </Text>
+          </Button>
+        </View>
+      </KeyboardAvoidingView>
+
+      {/* ── Profile Complete Success Modal ── */}
+      <SuccessModal
+        visible={showSuccess}
+        title="Profile Complete!"
+        message="Great job! Your profile information has been saved. Let's review the privacy policy before activating your account."
+        buttonText="Continue to Privacy Policy"
+        onClose={handleProceedToConsent}
+      />
     </SafeAreaView>
   );
 }

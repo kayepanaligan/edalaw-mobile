@@ -1,5 +1,5 @@
-import type { UserProfile, Visit, Facility, OTPData } from '@/types';
-import { getVisits, saveVisits } from '@/lib/storage';
+import type { UserProfile, Visit, Facility, OTPData, EBurolRequest } from '@/types';
+import { getVisits, saveVisits, getEBurolRequests, saveEBurolRequests } from '@/lib/storage';
 
 // Mock data
 const MOCK_FACILITIES: Facility[] = [
@@ -233,4 +233,67 @@ export async function mockCancelVisit(visitId: string): Promise<Visit> {
   await saveVisits(visits);
   
   return visits[visitIndex];
+}
+
+// ── e-Burol (Virtual Wake Session) ──────────────────────────────────────────
+
+export async function mockCreateEBurolRequest(
+  userId: string,
+  data: {
+    deceasedName: string;
+    relationship: string;
+    preferredDate: string;
+    preferredTime: string;
+    notes?: string;
+  }
+): Promise<EBurolRequest> {
+  await delay(1500);
+
+  const newRequest: EBurolRequest = {
+    id: `eburol_${Date.now()}`,
+    userId,
+    ...data,
+    status: 'pending',
+    createdAt: new Date().toISOString(),
+  };
+
+  const existing = await getEBurolRequests();
+  await saveEBurolRequests([...existing, newRequest]);
+
+  return newRequest;
+}
+
+export async function mockGetEBurolRequests(userId: string): Promise<EBurolRequest[]> {
+  await delay(500);
+  const all = await getEBurolRequests();
+  return all.filter(r => r.userId === userId);
+}
+
+export async function mockApproveEBurolRequest(requestId: string): Promise<EBurolRequest> {
+  await delay(1000);
+  const all = await getEBurolRequests();
+  const idx = all.findIndex(r => r.id === requestId);
+  if (idx === -1) throw new Error('Request not found');
+
+  all[idx] = {
+    ...all[idx],
+    status: 'scheduled',
+    scheduledDate: all[idx].preferredDate,
+    scheduledTime: all[idx].preferredTime,
+    sessionLink: `https://eburol.gov.ph/session/${requestId}`,
+  };
+
+  await saveEBurolRequests(all);
+  return all[idx];
+}
+
+export async function mockCancelEBurolRequest(requestId: string): Promise<EBurolRequest> {
+  await delay(800);
+  const all = await getEBurolRequests();
+  const idx = all.findIndex(r => r.id === requestId);
+  if (idx === -1) throw new Error('Request not found');
+
+  all[idx] = { ...all[idx], status: 'rejected' };
+  await saveEBurolRequests(all);
+  return all[idx];
 }

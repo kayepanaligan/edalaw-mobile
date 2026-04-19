@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { FormField } from '@/components/forms/FormField';
 import { CheckboxWithLabel } from '@/components/forms/CheckboxWithLabel';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Mail, Phone, Lock, Shield, X } from 'lucide-react-native';
+import { ArrowLeft, Mail, Phone, Lock, X } from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
 
 const { height } = Dimensions.get('window');
@@ -19,11 +19,8 @@ const loginSchema = z.object({
     .min(1, 'Email or mobile number is required')
     .refine(
       (val) => {
-        // Check if it's an email
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        // Check if it's a Philippine mobile number
         const mobileRegex = /^09\d{9}$/;
-        
         return emailRegex.test(val) || mobileRegex.test(val);
       },
       { message: 'Invalid email or mobile number format' }
@@ -69,11 +66,9 @@ export default function LoginScreen() {
 
     setIsLoading(true);
     try {
-      // Determine if identifier is email or mobile
+      
       const isEmail = data.identifier.includes('@');
       
-      // Store login data for OTP verification
-      // In real app, this would validate credentials first, then send OTP
       router.push({
         pathname: '/(onboarding)/verify-otp' as any,
         params: {
@@ -95,7 +90,6 @@ export default function LoginScreen() {
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        {/* Hero Section */}
         <View
           style={{
             backgroundColor: '#F97316',
@@ -107,7 +101,6 @@ export default function LoginScreen() {
             overflow: 'hidden',
           }}
         >
-          {/* Decorative elements */}
           <View
             style={{
               position: 'absolute',
@@ -215,14 +208,10 @@ export default function LoginScreen() {
               <Pressable
                 onPress={() => setShowConsentModal(true)}
                 style={({ pressed }) => ({
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 8,
                   padding: 12,
                   opacity: pressed ? 0.7 : 1,
                 })}
               >
-                <Shield size={18} color="#F97316" />
                 <Text style={{ fontSize: 15, color: '#F97316', fontWeight: '700', textDecorationLine: 'underline' }}>
                   Read Data Privacy Policy & Terms
                 </Text>
@@ -276,12 +265,7 @@ export default function LoginScreen() {
           {/* Modal Header */}
           <View style={{ backgroundColor: '#F97316', paddingHorizontal: 24, paddingTop: 16, paddingBottom: 20 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center' }}>
-                  <Shield size={22} color="#fff" />
-                </View>
-                <Text style={{ fontSize: 22, fontWeight: '800', color: '#fff' }}>Data Privacy Policy</Text>
-              </View>
+              <Text style={{ fontSize: 22, fontWeight: '800', color: '#fff' }}>Data Privacy Policy</Text>
               <Pressable
                 onPress={() => setShowConsentModal(false)}
                 style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center' }}

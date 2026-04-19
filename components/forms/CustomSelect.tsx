@@ -47,12 +47,12 @@ export function CustomSelect({
 
       <Modal visible={isOpen} transparent animationType="fade">
         <Pressable
-          className="flex-1 bg-black/50 justify-end"
+          style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' }}
           onPress={() => setIsOpen(false)}
         >
-          <View className="bg-background rounded-t-2xl max-h-96">
-            <View className="p-4 border-b border-border">
-              <Text className="text-lg font-semibold text-foreground">
+          <View style={{ backgroundColor: '#ffffff', borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: 384 }}>
+            <View style={{ padding: 16, borderBottomWidth: 1, borderBottomColor: '#e8ddd6' }}>
+              <Text style={{ fontSize: 18, fontWeight: '600', color: '#1c1917' }}>
                 {label}
               </Text>
             </View>
@@ -65,12 +65,14 @@ export function CustomSelect({
                     onValueChange(item.value);
                     setIsOpen(false);
                   }}
-                  className={cn(
-                    'p-4 border-b border-border',
-                    item.value === value && 'bg-muted'
-                  )}
+                  style={{
+                    padding: 16,
+                    borderBottomWidth: 1,
+                    borderBottomColor: '#e8ddd6',
+                    backgroundColor: item.value === value ? '#f5f0eb' : '#ffffff',
+                  }}
                 >
-                  <Text className="text-base text-foreground">{item.label}</Text>
+                  <Text style={{ fontSize: 16, color: '#1c1917' }}>{item.label}</Text>
                 </Pressable>
               )}
             />

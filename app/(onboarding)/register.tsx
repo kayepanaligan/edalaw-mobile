@@ -9,7 +9,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { mockSendOTP } from '@/services/mockApi';
-import { ArrowLeft, UserPlus, Mail, Phone, Shield, X } from 'lucide-react-native';
+import { ArrowLeft, UserPlus, Mail, Phone, X } from 'lucide-react-native';
 
 const { height } = Dimensions.get('window');
 
@@ -112,39 +112,27 @@ export default function RegisterScreen() {
             }}
           />
 
-          {/* Back Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            onPress={() => router.back()}
-            className="mb-4 -ml-2 self-start"
-            style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
-          >
-            <ArrowLeft size={24} color="#fff" />
-          </Button>
-
-          {/* Title */}
-          <View style={{ marginTop: 8 }}>
-            <View
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: 16,
-                backgroundColor: 'rgba(255,255,255,0.25)',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: 12,
-              }}
+          {/* Header with Back Button and Title */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+            <Button
+              variant="ghost"
+              size="icon"
+              onPress={() => router.back()}
+              style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
             >
+              <ArrowLeft size={24} color="#fff" />
+            </Button>
+
+            <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center' }}>
               <UserPlus size={24} color="#fff" />
             </View>
-            <Text style={{ fontSize: 32, fontWeight: '800', color: '#fff', marginBottom: 8 }}>
-              Create Account
-            </Text>
-            <Text style={{ fontSize: 15, color: 'rgba(255,255,255,0.9)', lineHeight: 22 }}>
-              Join e-Dalaw for seamless visitor management
-            </Text>
+
+            <Text style={{ fontSize: 32, fontWeight: '800', color: '#fff' }}>Create Account</Text>
           </View>
+
+          <Text style={{ fontSize: 15, color: 'rgba(255,255,255,0.9)', lineHeight: 22 }}>
+            Join e-Dalaw for seamless visitor management
+          </Text>
         </View>
 
         {/* Form Section */}
@@ -246,7 +234,6 @@ export default function RegisterScreen() {
                   opacity: pressed ? 0.7 : 1,
                 })}
               >
-                <Shield size={18} color="#F97316" />
                 <Text style={{ fontSize: 15, color: '#F97316', fontWeight: '700', textDecorationLine: 'underline' }}>
                   Read Data Privacy Policy & Terms
                 </Text>
@@ -301,9 +288,6 @@ export default function RegisterScreen() {
           <View style={{ backgroundColor: '#F97316', paddingHorizontal: 24, paddingTop: 16, paddingBottom: 20 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center' }}>
-                  <Shield size={22} color="#fff" />
-                </View>
                 <Text style={{ fontSize: 22, fontWeight: '800', color: '#fff' }}>Data Privacy Policy</Text>
               </View>
               <Pressable

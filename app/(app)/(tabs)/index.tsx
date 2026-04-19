@@ -196,11 +196,7 @@ export default function HomeScreen() {
 
           {/* e-Burol Quick Action */}
           <Pressable
-            onPress={() => Alert.alert(
-              'e-Burol Schedule',
-              'This feature will allow you to request and join virtual wake sessions. Coming soon!',
-              [{ text: 'OK' }]
-            )}
+            onPress={() => router.push('/(app)/eburol' as any)}
             className="rounded-2xl p-4 flex-row items-center gap-4 shadow-sm"
             style={{ 
               elevation: 3,

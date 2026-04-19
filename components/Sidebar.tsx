@@ -27,6 +27,7 @@ import {
   User,
   LogOut,
   ChevronRight,
+  Video,
 } from 'lucide-react-native';
 
 const SIDEBAR_WIDTH = Dimensions.get('window').width * 0.82;
@@ -105,6 +106,11 @@ export function Sidebar() {
   };
 
   const sidebarItems = [
+    {
+      icon: <Video size={18} color="#F97316" />,
+      label: 'e-Burol (Virtual Wake)',
+      action: () => navigate('/(app)/eburol'),
+    },
     {
       icon: <Clock size={18} color="#F97316" />,
       label: 'Visit History',

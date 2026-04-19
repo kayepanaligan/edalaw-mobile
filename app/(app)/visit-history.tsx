@@ -86,37 +86,51 @@ export default function VisitHistoryScreen() {
         </View>
       </View>
 
-      {/* Filter Pills */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 12, gap: 8 }}
-      >
-        {STATUS_FILTERS.map(f => (
-          <Pressable
-            key={f}
-            onPress={() => setActiveFilter(f)}
-            style={{
-              paddingHorizontal: 16,
-              paddingVertical: 8,
-              borderRadius: 20,
-              backgroundColor: activeFilter === f ? '#F97316' : '#fff',
-              borderWidth: 1.5,
-              borderColor: activeFilter === f ? '#F97316' : '#e7d5c8',
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 13,
-                fontWeight: '600',
-                color: activeFilter === f ? '#fff' : '#78716c',
-              }}
-            >
-              {f}
-            </Text>
-          </Pressable>
-        ))}
-      </ScrollView>
+      {/* Filter Tabs - Connected Segmented Control */}
+      <View style={{ paddingHorizontal: 16, paddingVertical: 12 }}>
+        <View
+          style={{
+            backgroundColor: '#fff',
+            borderRadius: 16,
+            padding: 4,
+            flexDirection: 'row',
+            shadowColor: '#F97316',
+            shadowOpacity: 0.08,
+            shadowRadius: 8,
+            elevation: 2,
+          }}
+        >
+          {STATUS_FILTERS.map((f, index) => {
+            const isActive = activeFilter === f;
+            return (
+              <Pressable
+                key={f}
+                onPress={() => setActiveFilter(f)}
+                style={{
+                  flex: 1,
+                  paddingVertical: 10,
+                  paddingHorizontal: 8,
+                  borderRadius: 12,
+                  backgroundColor: isActive ? '#F97316' : 'transparent',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 12,
+                    fontWeight: '700',
+                    color: isActive ? '#fff' : '#78716c',
+                  }}
+                  numberOfLines={1}
+                >
+                  {f}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
 
       {/* Visit List */}
       <ScrollView
