@@ -226,16 +226,26 @@ export function Sidebar() {
         </ScrollView>
 
         {/* Footer with Logout Button */}
-        <View className="border-t border-border px-6 py-5 bg-gray-50">
+        <View style={{ borderTopWidth: 1, borderTopColor: '#e7d5c8', paddingHorizontal: 24, paddingVertical: 20, backgroundColor: '#f9fafb' }}>
           <Pressable
             onPress={handleLogout}
-            className="flex-row items-center justify-center gap-3 bg-red-50 rounded-2xl py-3.5 px-4 active:bg-red-100"
-            style={{ elevation: 1 }}
+            style={({ pressed }) => ({
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 12,
+              backgroundColor: '#fef2f2',
+              borderRadius: 16,
+              paddingVertical: 14,
+              paddingHorizontal: 16,
+              opacity: pressed ? 0.8 : 1,
+              elevation: 1,
+            })}
           >
             <LogOut size={20} color="#EF4444" />
-            <Text className="text-base font-semibold text-red-600">Logout</Text>
+            <Text style={{ fontSize: 16, fontWeight: '600', color: '#dc2626' }}>Logout</Text>
           </Pressable>
-          <Text className="text-xs text-muted-foreground mt-3 text-center">
+          <Text style={{ fontSize: 12, color: '#78716c', marginTop: 12, textAlign: 'center' }}>
             e-Dalaw Visitor App v1.0.0
           </Text>
         </View>

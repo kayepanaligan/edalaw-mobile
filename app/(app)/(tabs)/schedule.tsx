@@ -96,43 +96,40 @@ export default function ScheduleScreen() {
   const facilityOptions = facilities.map(f => ({ label: f.name, value: f.id }));
 
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={['top']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#faf7f5' }} edges={['top']}>
       <KeyboardAvoidingView
-        className="flex-1"
+        style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         {/* Header */}
-        <View className="flex-row items-center justify-between px-5 pt-3 pb-4">
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16 }}>
           <Pressable
             onPress={openSidebar}
-            className="w-10 h-10 bg-white rounded-2xl items-center justify-center shadow-sm"
-            style={{ elevation: 2 }}
+            style={{ width: 40, height: 40, backgroundColor: '#fff', borderRadius: 16, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 4, elevation: 2 }}
           >
             <Menu size={20} color="#F97316" />
           </Pressable>
-          <Text className="text-lg font-bold text-foreground">Schedule Visit</Text>
-          <View className="w-10" />
+          <Text style={{ fontSize: 18, fontWeight: '700', color: '#1c1917' }}>Schedule Visit</Text>
+          <View style={{ width: 40 }} />
         </View>
 
         {/* Top Toggle */}
-        <View className="mx-5 mb-4 bg-muted rounded-2xl p-1 flex-row">
+        <View style={{ marginHorizontal: 20, marginBottom: 16, backgroundColor: '#f0ebe6', borderRadius: 16, padding: 4, flexDirection: 'row' }}>
           <Pressable
             onPress={() => setActiveTab('new')}
-            className={`flex-1 flex-row items-center justify-center gap-2 py-2.5 rounded-xl ${activeTab === 'new' ? 'bg-white shadow-sm' : ''}`}
-            style={activeTab === 'new' ? { elevation: 2 } : {}}
+            style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 10, borderRadius: 12, backgroundColor: activeTab === 'new' ? '#fff' : 'transparent', shadowColor: activeTab === 'new' ? '#000' : 'transparent', shadowOpacity: activeTab === 'new' ? 0.1 : 0, shadowRadius: 4, elevation: activeTab === 'new' ? 2 : 0 }}
           >
             <CalendarPlus size={15} color={activeTab === 'new' ? '#F97316' : '#9CA3AF'} />
-            <Text className={`text-sm font-semibold ${activeTab === 'new' ? 'text-primary' : 'text-muted-foreground'}`}>
+            <Text style={{ fontSize: 14, fontWeight: '600', color: activeTab === 'new' ? '#F97316' : '#9CA3AF' }}>
               New Request
             </Text>
           </Pressable>
           <Pressable
             onPress={() => { setActiveTab('requests'); loadMyVisits(); }}
-            className={`flex-1 flex-row items-center justify-center gap-2 py-2.5 rounded-xl ${activeTab === 'requests' ? 'bg-white shadow-sm' : ''}`}
-            style={activeTab === 'requests' ? { elevation: 2 } : {}}
+            style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 10, borderRadius: 12, backgroundColor: activeTab === 'requests' ? '#fff' : 'transparent', shadowColor: activeTab === 'requests' ? '#000' : 'transparent', shadowOpacity: activeTab === 'requests' ? 0.1 : 0, shadowRadius: 4, elevation: activeTab === 'requests' ? 2 : 0 }}
           >
             <ClipboardList size={15} color={activeTab === 'requests' ? '#F97316' : '#9CA3AF'} />
-            <Text className={`text-sm font-semibold ${activeTab === 'requests' ? 'text-primary' : 'text-muted-foreground'}`}>
+            <Text style={{ fontSize: 14, fontWeight: '600', color: activeTab === 'requests' ? '#F97316' : '#9CA3AF' }}>
               My Requests
             </Text>
           </Pressable>
@@ -140,9 +137,9 @@ export default function ScheduleScreen() {
 
         {activeTab === 'new' ? (
           <>
-            <ScrollView className="flex-1 px-5" showsVerticalScrollIndicator={false}>
-              <View className="bg-white rounded-3xl p-5 mb-4 shadow-sm" style={{ elevation: 1 }}>
-                <Text className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4">
+            <ScrollView style={{ flex: 1, paddingHorizontal: 20 }} showsVerticalScrollIndicator={false}>
+              <View style={{ backgroundColor: '#fff', borderRadius: 24, padding: 20, marginBottom: 16, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 1 }}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 16 }}>
                   Visit Details
                 </Text>
 
@@ -155,21 +152,21 @@ export default function ScheduleScreen() {
                 />
 
                 {/* Person to Visit */}
-                <View className="mb-4">
-                  <Text className="text-sm font-semibold text-foreground mb-2">Person to Visit</Text>
+                <View style={{ marginBottom: 16 }}>
+                  <Text style={{ fontSize: 14, fontWeight: '600', color: '#1c1917', marginBottom: 8 }}>Person to Visit</Text>
                   <TextInput
                     value={personToVisit}
                     onChangeText={setPersonToVisit}
                     placeholder="Enter full name"
                     autoCapitalize="words"
-                    className="h-12 px-4 rounded-2xl border border-border bg-background text-foreground text-base"
+                    style={{ height: 48, paddingHorizontal: 16, borderRadius: 16, borderWidth: 1, borderColor: '#e5e7eb', backgroundColor: '#faf7f5', color: '#1c1917', fontSize: 16 }}
                     placeholderTextColor="#9CA3AF"
                   />
                 </View>
 
                 {/* Purpose */}
-                <View className="mb-2">
-                  <Text className="text-sm font-semibold text-foreground mb-2">Purpose of Visit</Text>
+                <View style={{ marginBottom: 8 }}>
+                  <Text style={{ fontSize: 14, fontWeight: '600', color: '#1c1917', marginBottom: 8 }}>Purpose of Visit</Text>
                   <TextInput
                     value={purpose}
                     onChangeText={setPurpose}
@@ -177,16 +174,16 @@ export default function ScheduleScreen() {
                     multiline
                     numberOfLines={3}
                     maxLength={200}
-                    className="px-4 py-3 rounded-2xl border border-border bg-background text-foreground text-base min-h-[88px]"
+                    style={{ paddingHorizontal: 16, paddingVertical: 12, borderRadius: 16, borderWidth: 1, borderColor: '#e5e7eb', backgroundColor: '#faf7f5', color: '#1c1917', fontSize: 16, minHeight: 88 }}
                     placeholderTextColor="#9CA3AF"
                     textAlignVertical="top"
                   />
-                  <Text className="text-xs text-muted-foreground text-right mt-1">{purpose.length}/200</Text>
+                  <Text style={{ fontSize: 12, color: '#9CA3AF', textAlign: 'right', marginTop: 4 }}>{purpose.length}/200</Text>
                 </View>
               </View>
 
-              <View className="bg-white rounded-3xl p-5 mb-4 shadow-sm" style={{ elevation: 1 }}>
-                <Text className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4">
+              <View style={{ backgroundColor: '#fff', borderRadius: 24, padding: 20, marginBottom: 16, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 1 }}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 16 }}>
                   Date & Time
                 </Text>
 
@@ -204,30 +201,29 @@ export default function ScheduleScreen() {
                   mode="time"
                 />
               </View>
-              <View className="h-24" />
+              <View style={{ height: 96 }} />
             </ScrollView>
 
             {/* Fixed Submit Button */}
-            <View className="px-5 pb-5 pt-3 bg-background border-t border-border">
+            <View style={{ paddingHorizontal: 20, paddingBottom: 20, paddingTop: 12, backgroundColor: '#faf7f5', borderTopWidth: 1, borderTopColor: '#e5e7eb' }}>
               <Pressable
                 onPress={handleSubmit}
                 disabled={isLoading}
-                className="bg-primary rounded-2xl py-4 items-center justify-center shadow-sm"
-                style={{ elevation: 3, opacity: isLoading ? 0.7 : 1 }}
+                style={{ backgroundColor: '#F97316', borderRadius: 16, paddingVertical: 16, alignItems: 'center', justifyContent: 'center', shadowColor: '#F97316', shadowOpacity: 0.3, shadowRadius: 8, elevation: 3, opacity: isLoading ? 0.7 : 1 }}
               >
-                <Text className="text-white font-bold text-base">
+                <Text style={{ color: '#fff', fontWeight: '700', fontSize: 16 }}>
                   {isLoading ? 'Submitting...' : 'Submit Request'}
                 </Text>
               </Pressable>
             </View>
           </>
         ) : (
-          <ScrollView className="flex-1 px-5" showsVerticalScrollIndicator={false}>
+          <ScrollView style={{ flex: 1, paddingHorizontal: 20 }} showsVerticalScrollIndicator={false}>
             {myVisits.length === 0 ? (
-              <View className="bg-white rounded-3xl p-8 items-center gap-3 mt-2 shadow-sm" style={{ elevation: 1 }}>
+              <View style={{ backgroundColor: '#fff', borderRadius: 24, padding: 32, alignItems: 'center', gap: 12, marginTop: 8, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 1 }}>
                 <ClipboardList size={32} color="#F97316" />
-                <Text className="text-base font-bold text-foreground">No requests yet</Text>
-                <Text className="text-sm text-muted-foreground text-center">
+                <Text style={{ fontSize: 16, fontWeight: '700', color: '#1c1917' }}>No requests yet</Text>
+                <Text style={{ fontSize: 14, color: '#9CA3AF', textAlign: 'center' }}>
                   Switch to "New Request" to schedule your first visit
                 </Text>
               </View>
@@ -240,7 +236,7 @@ export default function ScheduleScreen() {
                 />
               ))
             )}
-            <View className="h-6" />
+            <View style={{ height: 24 }} />
           </ScrollView>
         )}
       </KeyboardAvoidingView>

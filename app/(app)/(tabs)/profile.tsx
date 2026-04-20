@@ -53,27 +53,35 @@ function ProfileRow({ icon, label, value, onPress, rightElement }: ProfileRowPro
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 12,
-        paddingHorizontal: 16,
+        gap: 16,
+        paddingHorizontal: 20,
         paddingVertical: 14,
         backgroundColor: pressed && onPress ? '#fff7ed' : 'transparent',
+        minHeight: 68,
       })}
       disabled={!onPress}
     >
-      <View style={{ width: 36, height: 36, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center' }}>
+      {/* Icon - Fixed width */}
+      <View style={{ width: 40, height: 40, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
         {icon}
       </View>
-      <View style={{ flex: 1 }}>
-        <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500' }}>{label}</Text>
-        {value ? <Text style={{ fontSize: 14, fontWeight: '600', color: '#1c1917', marginTop: 1 }}>{value}</Text> : null}
+      
+      {/* Label and Value - Flex to fill space */}
+      <View style={{ flex: 1, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500', marginBottom: 2 }}>{label}</Text>
+        {value ? <Text style={{ fontSize: 15, fontWeight: '600', color: '#1c1917' }}>{value}</Text> : null}
       </View>
-      {rightElement ?? (onPress ? <ChevronRight size={16} color="#9CA3AF" /> : null)}
+      
+      {/* Right element or chevron - Fixed width */}
+      <View style={{ width: 24, alignItems: 'center', flexShrink: 0 }}>
+        {rightElement ?? (onPress ? <ChevronRight size={18} color="#9CA3AF" /> : null)}
+      </View>
     </Pressable>
   );
 }
 
 function Divider() {
-  return <View style={{ height: 1, backgroundColor: '#f3e8dc', marginHorizontal: 16 }} />;
+  return <View style={{ height: 1, backgroundColor: '#f3e8dc', marginHorizontal: 20 }} />;
 }
 
 export default function ProfileScreen() {
@@ -182,182 +190,292 @@ export default function ProfileScreen() {
   if (!user) return null;
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#f9fafb' }} edges={['top']}>
-      <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }} edges={['top']}>
+      <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }}>
         {/* ── Header ── */}
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24, paddingTop: 16, paddingBottom: 20 }}>
           <Pressable
             onPress={openSidebar}
             style={({ pressed }) => ({
-              width: 40, height: 40,
+              width: 44, height: 44,
               backgroundColor: pressed ? '#f3e8dc' : '#fff',
               borderRadius: 16,
               alignItems: 'center', justifyContent: 'center',
               shadowColor: '#F97316', shadowOpacity: 0.1, shadowRadius: 8, elevation: 2,
             })}
           >
-            <Menu size={20} color="#F97316" />
+            <Menu size={22} color="#F97316" />
           </Pressable>
-          <Text style={{ fontSize: 18, fontWeight: '800', color: '#1c1917' }}>My Profile</Text>
+          <Text style={{ fontSize: 20, fontWeight: '800', color: '#1c1917' }}>My Profile</Text>
           <Pressable
             onPress={openEditModal}
             style={({ pressed }) => ({
-              width: 40, height: 40,
-              backgroundColor: pressed ? '#f3e8dc' : '#fff7ed',
+              width: 44, height: 44,
+              backgroundColor: pressed ? '#fed7aa' : '#fff7ed',
               borderRadius: 16, alignItems: 'center', justifyContent: 'center',
               borderWidth: 1.5, borderColor: '#fed7aa',
             })}
           >
-            <Edit2 size={18} color="#F97316" />
+            <Edit2 size={20} color="#F97316" />
           </Pressable>
         </View>
 
         {/* ── Profile Card ── */}
-        <View style={{ marginHorizontal: 20, marginBottom: 20, backgroundColor: '#fff', borderRadius: 28, overflow: 'hidden', shadowColor: '#F97316', shadowOpacity: 0.1, shadowRadius: 16, elevation: 4 }}>
+        <View style={{ marginHorizontal: 24, marginBottom: 24, backgroundColor: '#fff', borderRadius: 32, overflow: 'hidden', shadowColor: '#F97316', shadowOpacity: 0.12, shadowRadius: 20, elevation: 5 }}>
           {/* Banner */}
-          <View style={{ backgroundColor: '#F97316', height: 96 }}>
-            <View style={{ position: 'absolute', top: -20, right: -20, width: 100, height: 100, borderRadius: 50, backgroundColor: 'rgba(255,255,255,0.1)' }} />
-            <View style={{ position: 'absolute', bottom: -15, left: 40, width: 60, height: 60, borderRadius: 30, backgroundColor: 'rgba(255,255,255,0.08)' }} />
+          <View style={{ backgroundColor: '#F97316', height: 110 }}>
+            <View style={{ position: 'absolute', top: -24, right: -24, width: 120, height: 120, borderRadius: 60, backgroundColor: 'rgba(255,255,255,0.12)' }} />
+            <View style={{ position: 'absolute', bottom: -18, left: 48, width: 72, height: 72, borderRadius: 36, backgroundColor: 'rgba(255,255,255,0.1)' }} />
+            <View style={{ position: 'absolute', top: 20, left: 60, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.08)' }} />
           </View>
 
           {/* Avatar + Info */}
-          <View style={{ alignItems: 'center', marginTop: -44, paddingBottom: 24, paddingHorizontal: 20 }}>
+          <View style={{ alignItems: 'center', marginTop: -50, paddingBottom: 28, paddingHorizontal: 24 }}>
             <View style={{ position: 'relative' }}>
-              <View style={{ width: 88, height: 88, borderRadius: 44, borderWidth: 4, borderColor: '#fff', backgroundColor: '#fff7ed', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 8, elevation: 4 }}>
+              <View style={{ width: 100, height: 100, borderRadius: 50, borderWidth: 5, borderColor: '#fff', backgroundColor: '#fff7ed', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 12, elevation: 6 }}>
                 {user.selfieUrl ? (
-                  <Image source={{ uri: user.selfieUrl }} style={{ width: 80, height: 80, borderRadius: 40 }} />
+                  <Image source={{ uri: user.selfieUrl }} style={{ width: 90, height: 90, borderRadius: 45 }} />
                 ) : (
-                  <User size={34} color="#F97316" />
+                  <User size={40} color="#F97316" />
                 )}
               </View>
               <Pressable
                 onPress={openEditModal}
-                style={{ position: 'absolute', bottom: -2, right: -2, width: 28, height: 28, backgroundColor: '#F97316', borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' }}
+                style={{ position: 'absolute', bottom: 0, right: 0, width: 32, height: 32, backgroundColor: '#F97316', borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#fff' }}
               >
-                <Camera size={13} color="#fff" />
+                <Camera size={14} color="#fff" />
               </Pressable>
             </View>
 
-            <Text style={{ fontSize: 20, fontWeight: '800', color: '#1c1917', marginTop: 14 }}>
+            <Text style={{ fontSize: 22, fontWeight: '800', color: '#1c1917', marginTop: 16 }}>
               {user.firstName} {user.lastName}
             </Text>
-            <Text style={{ fontSize: 14, color: '#78716c', marginTop: 2 }}>{user.mobile}</Text>
+            <Text style={{ fontSize: 15, color: '#78716c', marginTop: 4 }}>{user.mobile}</Text>
 
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, backgroundColor: '#f0fdf4', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: '#bbf7d0' }}>
-              <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: '#22c55e' }} />
-              <Text style={{ fontSize: 12, fontWeight: '700', color: '#16a34a' }}>Identity Verified</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12, backgroundColor: '#f0fdf4', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 24, borderWidth: 1, borderColor: '#bbf7d0' }}>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#22c55e' }} />
+              <Text style={{ fontSize: 13, fontWeight: '700', color: '#16a34a' }}>Identity Verified</Text>
             </View>
           </View>
         </View>
 
-        {/* ── Personal Information ── */}
-        <View style={{ marginHorizontal: 20, marginBottom: 14, backgroundColor: '#fff', borderRadius: 24, overflow: 'hidden', shadowColor: '#F97316', shadowOpacity: 0.06, shadowRadius: 10, elevation: 1 }}>
-          <Text style={{ fontSize: 11, fontWeight: '800', color: '#a8a29e', textTransform: 'uppercase', letterSpacing: 1, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 8 }}>
-            Personal Information
-          </Text>
+        {/* ── Personal Information Card ── */}
+        <View style={{ marginHorizontal: 24, marginBottom: 28, backgroundColor: '#fff', borderRadius: 28, overflow: 'hidden', shadowColor: '#F97316', shadowOpacity: 0.08, shadowRadius: 12, elevation: 2 }}>
+          <View style={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 16 }}>
+            <Text style={{ fontSize: 12, fontWeight: '800', color: '#a8a29e', textTransform: 'uppercase', letterSpacing: 1.2 }}>
+              Personal Information
+            </Text>
+          </View>
           <Divider />
-          <ProfileRow
-            icon={<User size={16} color="#F97316" />}
-            label="Full Name"
-            value={`${user.firstName}${user.middleName ? ' ' + user.middleName : ''} ${user.lastName}`}
-            onPress={openEditModal}
-          />
+          
+          {/* Full Name - Display Only */}
+          <View style={{ paddingHorizontal: 24, paddingVertical: 16, marginBottom: 4 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+              <View style={{ width: 40, height: 40, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <User size={18} color="#F97316" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500', marginBottom: 4 }}>Full Name</Text>
+                <Text style={{ fontSize: 15, fontWeight: '600', color: '#1c1917' }}>
+                  {user.firstName}{user.middleName ? ' ' + user.middleName : ''} {user.lastName}
+                </Text>
+              </View>
+            </View>
+          </View>
+          
           <Divider />
-          <ProfileRow
-            icon={<Phone size={16} color="#F97316" />}
-            label="Mobile Number"
-            value={user.mobile}
-          />
-          {user.email ? (
+          
+          {/* Mobile Number - Display Only */}
+          <View style={{ paddingHorizontal: 24, paddingVertical: 16, marginBottom: 4 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+              <View style={{ width: 40, height: 40, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Phone size={18} color="#F97316" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500', marginBottom: 4 }}>Mobile Number</Text>
+                <Text style={{ fontSize: 15, fontWeight: '600', color: '#1c1917' }}>{user.mobile}</Text>
+              </View>
+            </View>
+          </View>
+          
+          {user.email && (
             <>
               <Divider />
-              <ProfileRow
-                icon={<Mail size={16} color="#F97316" />}
-                label="Email Address"
-                value={user.email}
-                onPress={openEditModal}
-              />
-            </>
-          ) : (
-            <>
-              <Divider />
-              <ProfileRow
-                icon={<Mail size={16} color="#F97316" />}
-                label="Email Address"
-                value="Not provided"
-                onPress={openEditModal}
-              />
+              <View style={{ paddingHorizontal: 24, paddingVertical: 16, marginBottom: 4 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                  <View style={{ width: 40, height: 40, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Mail size={18} color="#F97316" />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500', marginBottom: 4 }}>Email Address</Text>
+                    <Text style={{ fontSize: 15, fontWeight: '600', color: '#1c1917' }}>{user.email}</Text>
+                  </View>
+                </View>
+              </View>
             </>
           )}
+          
           <Divider />
-          <ProfileRow
-            icon={<CreditCard size={16} color="#F97316" />}
-            label="Valid ID"
-            value={user.idImageUrl ? 'ID Uploaded ✓' : 'No ID on file'}
-            onPress={() => Alert.alert('Update ID', 'ID re-upload coming soon.')}
-          />
+          
+          {/* Valid ID - Clickable to Update */}
+          <Pressable
+            onPress={() => router.push('/(app)/update-id' as any)}
+            style={({ pressed }) => ({
+              paddingHorizontal: 24,
+              paddingVertical: 16,
+              marginBottom: 4,
+              backgroundColor: pressed ? '#fff7ed' : 'transparent',
+            })}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+              <View style={{ width: 40, height: 40, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <CreditCard size={18} color="#F97316" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500', marginBottom: 4 }}>Valid ID</Text>
+                <Text style={{ fontSize: 15, fontWeight: '600', color: '#1c1917' }}>
+                  {user.idImageUrl ? 'ID Uploaded ✓' : 'No ID on file'}
+                </Text>
+              </View>
+              <ChevronRight size={18} color="#9CA3AF" />
+            </View>
+          </Pressable>
+          
+          <View style={{ height: 8 }} />
         </View>
 
-        {/* ── Account & Security ── */}
-        <View style={{ marginHorizontal: 20, marginBottom: 14, backgroundColor: '#fff', borderRadius: 24, overflow: 'hidden', shadowColor: '#F97316', shadowOpacity: 0.06, shadowRadius: 10, elevation: 1 }}>
-          <Text style={{ fontSize: 11, fontWeight: '800', color: '#a8a29e', textTransform: 'uppercase', letterSpacing: 1, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 8 }}>
-            Account & Security
-          </Text>
+        {/* ── Account & Security Card ── */}
+        <View style={{ marginHorizontal: 24, marginBottom: 28, backgroundColor: '#fff', borderRadius: 28, overflow: 'hidden', shadowColor: '#F97316', shadowOpacity: 0.08, shadowRadius: 12, elevation: 2 }}>
+          <View style={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 16 }}>
+            <Text style={{ fontSize: 12, fontWeight: '800', color: '#a8a29e', textTransform: 'uppercase', letterSpacing: 1.2 }}>
+              Account & Security
+            </Text>
+          </View>
           <Divider />
-          <ProfileRow
-            icon={<Lock size={16} color="#F97316" />}
-            label="Change Password"
-            onPress={() => Alert.alert('Change Password', 'Password change coming soon.')}
-          />
+          
+          {/* Change Password */}
+          <Pressable
+            onPress={() => router.push('/(app)/change-password' as any)}
+            style={({ pressed }) => ({
+              paddingHorizontal: 24,
+              paddingVertical: 16,
+              marginBottom: 4,
+              backgroundColor: pressed ? '#fff7ed' : 'transparent',
+            })}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+              <View style={{ width: 40, height: 40, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Lock size={18} color="#F97316" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500', marginBottom: 4 }}>Change Password</Text>
+                <Text style={{ fontSize: 15, fontWeight: '600', color: '#1c1917' }}>Update your password</Text>
+              </View>
+              <ChevronRight size={18} color="#9CA3AF" />
+            </View>
+          </Pressable>
+          
           <Divider />
-          <ProfileRow
-            icon={<Bell size={16} color="#F97316" />}
-            label="Notification Preferences"
+          
+          {/* Notification Preferences */}
+          <Pressable
             onPress={() => router.push('/(app)/settings' as any)}
-          />
+            style={({ pressed }) => ({
+              paddingHorizontal: 24,
+              paddingVertical: 16,
+              marginBottom: 4,
+              backgroundColor: pressed ? '#fff7ed' : 'transparent',
+            })}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+              <View style={{ width: 40, height: 40, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Bell size={18} color="#F97316" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500', marginBottom: 4 }}>Notification Preferences</Text>
+                <Text style={{ fontSize: 15, fontWeight: '600', color: '#1c1917' }}>Manage alerts & notifications</Text>
+              </View>
+              <ChevronRight size={18} color="#9CA3AF" />
+            </View>
+          </Pressable>
+          
           <Divider />
-          <ProfileRow
-            icon={<Shield size={16} color="#F97316" />}
-            label="Data Privacy Consent"
+          
+          {/* Data Privacy Consent */}
+          <Pressable
             onPress={() => router.push('/(app)/privacy-policy' as any)}
-            rightElement={
-              <View style={{ backgroundColor: user.consentGiven ? '#dcfce7' : '#fee2e2', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20 }}>
-                <Text style={{ fontSize: 11, fontWeight: '700', color: user.consentGiven ? '#16a34a' : '#dc2626' }}>
+            style={({ pressed }) => ({
+              paddingHorizontal: 24,
+              paddingVertical: 16,
+              marginBottom: 4,
+              backgroundColor: pressed ? '#fff7ed' : 'transparent',
+            })}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+              <View style={{ width: 40, height: 40, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Shield size={18} color="#F97316" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500', marginBottom: 4 }}>Data Privacy Consent</Text>
+                <Text style={{ fontSize: 15, fontWeight: '600', color: '#1c1917' }}>View privacy policy & terms</Text>
+              </View>
+              <View style={{ backgroundColor: user.consentGiven ? '#dcfce7' : '#fee2e2', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20 }}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: user.consentGiven ? '#16a34a' : '#dc2626' }}>
                   {user.consentGiven ? 'Active' : 'Inactive'}
                 </Text>
               </View>
-            }
-          />
+            </View>
+          </Pressable>
+          
           <Divider />
-          <ProfileRow
-            icon={<HelpCircle size={16} color="#F97316" />}
-            label="Help & Support"
+          
+          {/* Help & Support */}
+          <Pressable
             onPress={() => router.push('/(app)/help-support' as any)}
-          />
+            style={({ pressed }) => ({
+              paddingHorizontal: 24,
+              paddingVertical: 16,
+              marginBottom: 4,
+              backgroundColor: pressed ? '#fff7ed' : 'transparent',
+            })}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+              <View style={{ width: 40, height: 40, backgroundColor: '#fff7ed', borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <HelpCircle size={18} color="#F97316" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12, color: '#a8a29e', fontWeight: '500', marginBottom: 4 }}>Help & Support</Text>
+                <Text style={{ fontSize: 15, fontWeight: '600', color: '#1c1917' }}>FAQs, contact us, feedback</Text>
+              </View>
+              <ChevronRight size={18} color="#9CA3AF" />
+            </View>
+          </Pressable>
+          
+          <View style={{ height: 8 }} />
         </View>
 
         {/* ── Logout ── */}
-        <View style={{ marginHorizontal: 20, marginBottom: 12 }}>
+        <View style={{ marginHorizontal: 24, marginBottom: 16 }}>
           <Pressable
             onPress={handleLogout}
             style={({ pressed }) => ({
               backgroundColor: pressed ? '#fee2e2' : '#fef2f2',
               borderWidth: 1.5,
               borderColor: '#fecaca',
-              borderRadius: 24,
-              paddingVertical: 15,
+              borderRadius: 28,
+              paddingVertical: 18,
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: 10,
+              gap: 12,
             })}
           >
-            <LogOut size={18} color="#EF4444" />
-            <Text style={{ color: '#ef4444', fontWeight: '800', fontSize: 15 }}>Logout</Text>
+            <LogOut size={20} color="#EF4444" />
+            <Text style={{ color: '#ef4444', fontWeight: '800', fontSize: 16 }}>Logout</Text>
           </Pressable>
         </View>
 
-        <Text style={{ fontSize: 12, color: '#a8a29e', textAlign: 'center', marginBottom: 32 }}>
+        <Text style={{ fontSize: 13, color: '#a8a29e', textAlign: 'center', marginBottom: 8 }}>
           e-Dalaw Visitor App v1.0.0
         </Text>
       </ScrollView>
